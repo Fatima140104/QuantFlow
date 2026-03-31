@@ -1,0 +1,48 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum TradeSide {
+  LONG
+  SHORT
+}
+
+model Candle {
+  id         BigInt   @id @default(autoincrement())
+  symbol     String   @db.VarChar(32)
+  resolution String   @db.VarChar(16)
+  timestamp  DateTime @db.Timestamptz(6)
+  open       Decimal  @db.Decimal(18, 8)
+  high       Decimal  @db.Decimal(18, 8)
+  low        Decimal  @db.Decimal(18, 8)
+  close      Decimal  @db.Decimal(18, 8)
+  volume     Decimal  @db.Decimal(28, 8)
+  createdAt  DateTime @default(now()) @db.Timestamptz(6)
+
+  @@unique([symbol, resolution, timestamp], map: "candle_symbol_resolution_timestamp_key")
+  @@index([symbol, resolution, timestamp(sort: Desc)], map: "candle_lookup_idx")
+  @@map("candles")
+}
+
+model Trade {
+  id          BigInt    @id @default(autoincrement())
+  strategy    String    @db.VarChar(64)
+  symbol      String    @db.VarChar(32)
+  side        TradeSide
+  openedAt    DateTime  @db.Timestamptz(6)
+  closedAt    DateTime? @db.Timestamptz(6)
+  entryPrice  Decimal   @db.Decimal(18, 8)
+  exitPrice   Decimal?  @db.Decimal(18, 8)
+  quantity    Decimal   @db.Decimal(20, 8)
+  realizedPnl Decimal?  @db.Decimal(20, 8)
+  createdAt   DateTime  @default(now()) @db.Timestamptz(6)
+
+  @@index([strategy, symbol, openedAt(sort: Desc)], map: "trade_strategy_symbol_opened_idx")
+  @@map("trades")
+}

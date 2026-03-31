@@ -1,0 +1,14 @@
+{
+  "name": "@quantflow/config",
+  "version": "0.1.0",
+  "private": true,
+  "main": "index.js",
+  "files": [
+    "eslint",
+    "prettier",
+    "typescript"
+  ],
+  "peerDependencies": {
+    "typescript": "^5.8.3"
+  }
+}

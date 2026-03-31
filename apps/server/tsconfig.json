@@ -1,0 +1,10 @@
+{
+  "extends": "../../packages/config/typescript/nest.json",
+  "include": [
+    "src/**/*.ts"
+  ],
+  "exclude": [
+    "dist",
+    "node_modules"
+  ]
+}
